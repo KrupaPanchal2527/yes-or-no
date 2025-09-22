@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      background-color: white;
+      padding: 60px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      width: 500px;
+      height: 300px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff5e7e;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      position: relative;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff5e7e;
+      color: white;
+      z-index: 1;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      color: #333;
+      z-index: 2;
+    }
+
+    #yesBtn:hover {
+      background-color: #ff3b5c;
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #ff5e7e;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Do you love me?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+    <div id="message">Aww, I love you too! 💖</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const container = document.querySelector('.container');
+
+    let lastX = 0;
+    let lastY = 0;
+    let hasMoved = false;
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    noBtn.addEventListener('mouseenter', () => {
+      if (!hasMoved) {
+        // First move: make it absolute and start dancing
+        noBtn.style.position = 'absolute';
+        hasMoved = true;
+      }
+
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = container.clientWidth - btnWidth;
+      const maxY = container.clientHeight - btnHeight;
+
+      let newX, newY, distance;
+
+      do {
+        newX = Math.floor(Math.random() * maxX);
+        newY = Math.floor(Math.random() * maxY);
+        const dx = newX - lastX;
+        const dy = newY - lastY;
+        distance = Math.sqrt(dx * dx + dy * dy);
+      } while (distance < 100); // ensure it's not too close to last position
+
+      lastX = newX;
+      lastY = newY;
+
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    });
+  </script>
+</body>
+</html>
